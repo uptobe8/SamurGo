@@ -42,7 +42,7 @@ class Handler(SimpleHTTPRequestHandler):
         raw=json.dumps(data,ensure_ascii=False,allow_nan=False).encode();self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(raw)
     def static_allowed(self):
         path=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path);parts=Path(path).parts
-        return '..' not in parts and (path in ('/','/index.html','/index-fuentes.html') or (len(parts)==3 and parts[1] in ('assets','css','js') and Path(parts[2]).suffix in ('.webp','.css','.js')))
+        return '..' not in parts and (path in ('/','/index.html','/index-fuentes.html') or (len(parts)==3 and parts[1] in ('assets','css','js') and Path(parts[2]).suffix in ('.webp','.css','.js')) or (len(parts)==4 and parts[1:3]==('assets','voice') and len(parts[3])==7 and parts[3][:3].isdigit() and parts[3].endswith('.mp3')))
     def do_HEAD(self):
         if not self.local() or not self.static_allowed():self.send_error(403);return
         super().do_HEAD()
@@ -56,7 +56,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.reply(200,{'positions':rows});return
         if path=='/api/preferences':
             key=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('key',[''])[0]
-            if key not in ('vehicle-v07','journeys-v07'):self.reply(400,{'error':'Clave no válida'});return
+            if key not in ('vehicle-v07','vehicle-v09','journeys-v07','ui-v09'):self.reply(400,{'error':'Clave no válida'});return
             with connect(self.server.db_path) as c:row=c.execute('SELECT value FROM preferences WHERE key=?',(key,)).fetchone()
             self.reply(200,{'value':json.loads(row[0]) if row else None});return
         if path=='/api/provider':
@@ -87,8 +87,10 @@ class Handler(SimpleHTTPRequestHandler):
                 n=int(self.headers.get('Content-Length','0'))
                 if self.headers.get_content_type()!='application/json' or not 0<n<=200000:raise ValueError('Petición no válida')
                 d=json.loads(self.rfile.read(n));key=d.get('key');value=d.get('value')
-                if key=='vehicle-v07':
-                    if not isinstance(value,dict) or set(value)!={'height','width','length','weight','axle_load','axle_count'} or any(isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) for v in value.values()):raise ValueError('Perfil no válido')
+                if key in ('vehicle-v07','vehicle-v09'):
+                    if not isinstance(value,dict) or set(value) not in (set(),{'height','width','length','weight','axle_load','axle_count'}) or any(isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) for v in value.values()):raise ValueError('Perfil no válido')
+                elif key=='ui-v09':
+                    if not isinstance(value,dict) or set(value)!={'voice','mode','history'} or type(value['voice']) is not bool or type(value['history']) is not bool or value['mode'] not in ('fast','main','simple','ambulance'):raise ValueError('Ajustes no válidos')
                 elif key=='journeys-v07':
                     if not isinstance(value,list) or len(value)>200 or any(not isinstance(v,dict) or set(v)!={'date','profile','mode','distance','planned','actual','complete'} for v in value):raise ValueError('Historial no válido')
                 else:raise ValueError('Clave no válida')

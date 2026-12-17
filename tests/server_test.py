@@ -30,4 +30,11 @@ with tempfile.TemporaryDirectory() as td:
     assert req('/api/positions','DELETE')[0]==200
     assert json.loads(req('/api/positions')[1])['positions']==[]
     print('PASS: retención y borrado real de registros')
+    profile={'height':2.8,'width':2.2,'length':6,'weight':3.5,'axle_load':2,'axle_count':2}
+    ui={'voice':False,'mode':'main','history':False}
+    for key,value in [('vehicle-v09',profile),('ui-v09',ui),('vehicle-v09',{})]:
+        assert req('/api/preferences','POST',{'key':key,'value':value})[0]==201
+        assert json.loads(req('/api/preferences?key='+key)[1])['value']==value
+    assert req('/api/preferences','POST',{'key':'ui-v09','value':{'voice':True,'mode':'bad','history':False}})[0]==400
+    print('PASS: persistencia SQLite de vehículo, ajustes y eliminación de configuración')
     server.shutdown();server.server_close()
