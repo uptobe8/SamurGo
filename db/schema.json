@@ -1,0 +1,38 @@
+{
+  "name": "samur-personal-v05",
+  "version": 1,
+  "engine": "IndexedDB",
+  "stores": {
+    "positions": {
+      "keyPath": "id",
+      "indexes": {
+        "timestamp": "timestamp"
+      },
+      "fields": [
+        "id",
+        "latitude",
+        "longitude",
+        "accuracy",
+        "altitude",
+        "altitudeAccuracy",
+        "speed",
+        "heading",
+        "timestamp",
+        "source",
+        "quality"
+      ],
+      "retentionHours": 24,
+      "maxRecords": 2000,
+      "optIn": true
+    },
+    "preferences": {
+      "keyPath": "key",
+      "fields": [
+        "key",
+        "value"
+      ]
+    }
+  },
+  "notes": "Datos personales de prueba únicamente. No se almacenan direcciones de pacientes, destinos de servicios activos ni información sanitaria. Sin sincronización externa. Si IndexedDB no está disponible, no se registra historial.",
+  "alternative": "SQLite real en db/samur.sqlite3 con tools/serve.py (servidor loopback; si se detecta, la interfaz utiliza su API local)."
+}

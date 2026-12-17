@@ -1,0 +1,34 @@
+SAMUR · NAVEGACIÓN PERSONAL — V07
+Código de desarrollo, no versión final autorizada. Herramienta personal no oficial. No utilizar para dirigir emergencias ni introducir direcciones de pacientes.
+
+ABRIR Y EDITAR
+Descomprime el ZIP y abre index.html. CSS, JS e imagen de cabecera están incrustados. Los fuentes se conservan en index-fuentes.html, css/, js/, assets/. Para reconstruir: python3 tools/build.py.
+El visor de Archivos de iOS puede denegar GPS o red. En un navegador, abre mediante HTTPS (o localhost en el mismo equipo) y concede ubicación precisa. La apertura directa local no puede eludir la política de permisos de iOS. Mapas, búsqueda y rutas reales necesitan conexión. No se ha conectado Google Maps: exige clave personal. Se mantienen IGN/PNOA, CartoCiudad y Valhalla/FOSSGIS, para prueba convencional, sin salida de la app.
+
+RUTA DE PRUEBA
+Introduce el destino y el origen GPS o manual. Opcionalmente configura todas las dimensiones y masas reales de la ambulancia; si se omiten, se calcula una ruta convencional de prueba sin comprobación dimensional. Selecciona uno de los cuatro modos y calcula hasta tres alternativas devueltas por Valhalla con perfil truck si se facilitan medidas o auto convencional si se omiten; ninguno equivale a un perfil oficial de emergencia. El comparador muestra tiempo convencional, distancia, giros, cruces cartografiados y porcentaje de vías principales cuando el proveedor devuelve datos suficientes. No se garantiza la ausencia de restricciones físicas no cartografiadas. No se permiten excepciones automáticas de circulación. La estimación no incorpora tráfico en directo. La capa de intensidad e incidencias municipales de Madrid se consulta periódicamente durante navegación en primer plano; una incidencia próxima genera una advertencia, no confirma un corte ni desencadena por sí sola un nuevo itinerario. El recálculo por desviación mantiene el perfil y modo. Historial voluntario local de estadísticas, máximo 200 registros/30 días; una referencia histórica experimental se calcula con al menos cinco trayectos completos comparables por perfil, modo y distancia. No es una predicción validada de tiempos de emergencia. La voz depende de las voces disponibles del dispositivo y se suspende con GPS no fiable. No usar en intervenciones reales.
+
+GPS Y DATOS
+Mi posición en tiempo real utiliza la ubicación del dispositivo, no del mapa. En web, el sistema puede suspender el seguimiento con la pantalla bloqueada; la versión instalada contiene código nativo para solicitar actualizaciones en segundo plano desde una sesión iniciada por el usuario. Al volver al primer plano, el puente obtiene la última lectura nativa. No hay garantía de que iOS/Android no suspendan o finalicen el proceso. Las indicaciones de voz y el recálculo están implementados en primer plano; no se ha implementado su ejecución nativa en segundo plano. La captura nativa de fondo conserva la última posición en memoria, no un historial completo con pantalla bloqueada.
+Registro local opcional de posiciones: IndexedDB, limitado a 24 h y 2.000 posiciones; consentimiento desactivado por defecto. SQLite opcional en el servidor local con API restringida: python3 tools/serve.py y abrir http://localhost:8080/index.html en el mismo equipo. No exponer esta API en Internet. Bases independientes, vacías de datos reales.
+
+APP INSTALADA
+Ver native/README.md. Contiene código Swift CoreLocation y servicio Android de ubicación en primer plano que sigue activo con pantalla bloqueada si el sistema lo permite. Incluye scripts de preparación de plataformas Capacitor. No incluye binarios APK/IPA, no se ha compilado ni probado el módulo nativo en hardware. Distribución iOS requiere firma y puede tener costes. No requiere claves de mapas.
+
+VERIFICACIÓN
+node --test tests/*.test.cjs
+python3 tests/server_test.py
+python3 tests/routing_browser.py
+Las pruebas de navegador emulan los servicios de ubicación y rutas; la prueba SQLite usa almacenamiento real y HTTP local. El acceso a proveedores externos y navegación de Chromium a orígenes reales están bloqueados en este entorno. No hay móvil conectado. Ver docs/QA.md. No se ha completado la validación real exigida para entrega final.
+
+FUENTES
+Apple Core Location: https://developer.apple.com/documentation/corelocation/handling-location-updates-in-the-background
+Android servicios de ubicación: https://developer.android.com/develop/background-work/services/fgs/service-types
+Capacitor 8: https://capacitorjs.com/docs/ios/custom-code y https://capacitorjs.com/docs/android/custom-code
+Valhalla: https://valhalla.github.io/valhalla/api/turn-by-turn/api-reference/
+IGN/CNIG cartografía y PNOA: https://www.ign.es/web/ide-area-nodo-ide-ign (CC BY 4.0)
+CartoCiudad: https://www.cartociudad.es/web/portal/directorio-de-servicios/geoprocesamiento (SCNE, CC BY 4.0)
+Valhalla/FOSSGIS: https://valhalla1.openstreetmap.de/ (datos © OpenStreetMap contributors; https://www.openstreetmap.org/copyright). Servicio de prueba y uso ligero, sin garantía de disponibilidad.
+Intensidad Madrid: https://datos.madrid.es/dataset/208223-0-trafico-intensidad-tramas
+Incidencias Madrid: https://datos.madrid.es/dataset/208252-0-incidencias-viapublica-mapa (CC BY 4.0). No se verifica la vigencia individual ni modifica automáticamente la ruta.
+La imagen de cabecera procede del mockup aprobado. No hay afiliación ni conexión con SAMUR, My112 o 112.

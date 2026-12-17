@@ -1,0 +1,9 @@
+# V07 — comprobación de desarrollo, no validación operativa
+
+Base V06; se mantiene la Home y el menú. Se añade comparador, cuatro modos, perfil dimensional, métricas de rutas, capas municipales e historial local voluntario.
+
+Pruebas ejecutadas: `node --test tests/*.test.cjs` (11/11); `python3 tests/server_test.py` (SQLite real, HTTP local); `python3 tests/routing_browser.py` (Chromium, 4 resoluciones, GPS y respuestas de rutas y tráfico emulados; almacenamiento de interfaz emulado). El comparador, modo vías principales, recálculo por desviación, GPS denegado, reintento tras fallo de red y acceso al historial pasan los casos de prueba. No se afirma que la voz haya sido escuchada físicamente. No se ha acreditado un ciclo RED para todos los cambios. Los scripts de navegador de V06 se conservan como referencia histórica, no como suite V07.
+
+Bloqueos: DNS no resuelve valhalla1.openstreetmap.de ni datos.madrid.es. No se ha comprobado el contrato efectivo de respuesta de los endpoints en directo, su cobertura ni la exactitud de los datos. No hay teléfono conectado ni compilación nativa validada. GPS físico, seguimiento bloqueado y navegación en carretera pendientes. Tráfico municipal solo visual y advertencias; no alimenta el ETA ni recalcula automáticamente por cortes confirmados. No hay modelo de seguridad validado ni tiempos calibrados con recorridos reales. Perfil truck y preferencias son aproximaciones, no certificación de rutas de ambulancia. Gálibos, anchuras y restricciones dependen del inventario disponible. Google Maps no integrado. No usar en emergencias reales.
+
+V07.1: perfil dimensional opcional. 12 pruebas unitarias superadas y prueba de interfaz con origen/destino y perfil vacío/completo (servicios externos emulados). Sin perfil se usa auto convencional; no se verifica compatibilidad dimensional.
