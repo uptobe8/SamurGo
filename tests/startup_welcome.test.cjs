@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync(__dirname+'/../js/home.js','utf8');
 const clipSource=JSON.parse(fs.readFileSync(__dirname+'/../assets/voice/manifest.json','utf8'));
-const section=source.slice(source.indexOf('// V09.2:'),source.indexOf('function setVoice('));
+const section=source.slice(source.indexOf('// V09.3:'),source.indexOf('function setVoice('));
 const prefInit=source.match(/\(async\(\)=>\{try\{const p=await db.get\('ui-v09'\);[^\n]+/)[0];
 const eventLoop=()=>new Promise(r=>setImmediate(r));
 function harness({blocked=false,muted=false,hidden=false}={}){
@@ -22,11 +22,11 @@ function harness({blocked=false,muted=false,hidden=false}={}){
  return {context,home,plays,instances,routeSpeech,listeners,release:()=>{blocked=false;},paused:()=>paused,
   state:()=>vm.runInContext('welcomeState',context),
   click:(route=false)=>listeners.get('click')?.({isTrusted:true,target:{closest:()=>route}}),
-  soundRoute:()=>vm.runInContext("speak(['Bienvenido.','Introduce tu destino para comenzar.'])",context)};
+  soundRoute:()=>vm.runInContext("speak(['Bienvenido. Introduce tu destino para comenzar.'])",context)};
 }
 test('El clip local original existe y la versión conserva la locución de la ruta',()=>{
  assert.ok(fs.statSync(__dirname+'/../'+clipSource['Bienvenido.']).size>0);
- assert.match(source,/enterApp\(\);if\(a==='route'\)\{destination\('route'\);speak\(\['Bienvenido\.','Introduce tu destino para comenzar\.'\]\)/);
+ assert.match(source,/enterApp\(\);if\(a==='route'\)\{destination\('route'\);speak\(\['Bienvenido\. Introduce tu destino para comenzar\.'\]\)/);
 });
 test('Reproduce la bienvenida una sola vez cuando se abre y el sonido está habilitado',async()=>{
  const h=harness();await eventLoop();assert.deepEqual(h.plays,['local-mp3']);assert.equal(h.state(),'played');
@@ -39,7 +39,7 @@ test('Si se bloquea el autoplay, espera a una interacción y reproduce una sola 
 });
 test('Primer toque en Calcular ruta: conserva la bienvenida de ruta sin duplicarla',async()=>{
  const h=harness({blocked:true});await eventLoop();h.release();h.click(true);h.soundRoute();
- assert.equal(h.plays.length,1);assert.deepEqual(h.routeSpeech,[['Bienvenido.','Introduce tu destino para comenzar.']]);assert.equal(h.state(),'done');
+ assert.equal(h.plays.length,1);assert.deepEqual(h.routeSpeech,[['Bienvenido. Introduce tu destino para comenzar.']]);assert.equal(h.state(),'done');
 });
 test('El silencio persistido impide reproducir tanto la bienvenida como la frase de ruta',async()=>{
  const h=harness({muted:true});await eventLoop();h.click();h.soundRoute();assert.equal(h.plays.length,0);assert.equal(h.routeSpeech.length,0);

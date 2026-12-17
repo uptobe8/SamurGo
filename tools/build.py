@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 source=(ROOT/'index-fuentes.html').read_text(encoding='utf-8')
 source=re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m:'<style>\n'+(ROOT/m[1]).read_text()+'\n</style>',source)
 source=re.sub(r'<script src="([^"]+)" defer></script>', lambda m:'',source)
-for src in ('map.js','storage.js','location.js','navigation.js','routing.js','traffic.js','voice-data.js','voice.js','home.js'):
+for src in ('extras.js','map.js','storage.js','location.js','navigation.js','routing.js','traffic.js','voice-data.js','voice.js','home.js'):
     code=(ROOT/'js'/src).read_text(encoding='utf-8').replace('</script','<\\/script')
     if src=='voice-data.js':
         manifest=json.loads((ROOT/'assets/voice/manifest.json').read_text(encoding='utf-8'))

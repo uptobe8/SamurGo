@@ -2,7 +2,8 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
-url=(ROOT/'index.html').as_uri()
+import os
+url=os.environ.get('SAMUR_TEST_URL',(ROOT/'index.html').as_uri())
 probe="""
 window.audioStarts=[];
 const playOrig=HTMLMediaElement.prototype.play;
@@ -29,7 +30,7 @@ with sync_playwright() as p:
   assert page.locator('body').evaluate('e=>e.scrollWidth')<=393
   return context,page,errors
  welcome="SamurVoiceClips['Bienvenido.']"
- next_phrase="SamurVoiceClips['Introduce tu destino para comenzar.']"
+ next_phrase="SamurVoiceClips['Bienvenido. Introduce tu destino para comenzar.']"
  c,pg,errors=open_page()
  pg.wait_for_function(f"audioStarts.includes({welcome})",timeout=6000)
  assert pg.evaluate('!window.userTouched')
@@ -41,7 +42,7 @@ with sync_playwright() as p:
  pg.locator('.sheet-close button').click()
  pg.locator('.tabbar [data-action=home]').click()
  pg.wait_for_timeout(850)
- assert pg.evaluate(f"audioStarts.filter(x=>x==={welcome}).length")==2
+ assert pg.evaluate(f"audioStarts.filter(x=>x==={welcome}).length")==1
  assert not errors,errors
  print('PASS: bienvenida real al abrir, locución de ruta conservada, volver a Home no repite.')
  c.close()
@@ -70,7 +71,7 @@ with sync_playwright() as p:
  pg.locator('#enter-app').click()
  expect(pg.locator('#destination-form')).to_be_visible()
  pg.wait_for_function(f"audioStarts.includes({next_phrase})",timeout=6000)
- assert pg.evaluate(f"audioStarts.filter(x=>x==={welcome}).length")==1
+ assert pg.evaluate(f"audioStarts.filter(x=>x==={welcome}).length")==0
  assert not errors,errors
  print('PASS: si el primer toque es Calcular ruta, no se duplica la bienvenida.')
  c.close();b.close()

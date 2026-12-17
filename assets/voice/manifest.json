@@ -116,5 +116,6 @@
   "Confirma la llegada.": "assets/voice/115.mp3",
   "Has llegado a tu destino.": "assets/voice/116.mp3",
   "Recorrido finalizado.": "assets/voice/117.mp3",
-  "Recorrido guardado.": "assets/voice/118.mp3"
+  "Recorrido guardado.": "assets/voice/118.mp3",
+  "Bienvenido. Introduce tu destino para comenzar.": "assets/voice/comenzar-v08.mp3"
 }
