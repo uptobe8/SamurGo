@@ -1,0 +1,51 @@
+name: Instalar SAMURGO V10 verificada
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/install-v10-temporary.yml']
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Aplicar archivos exactos y validar integridad
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, zipfile, pathlib, tempfile, subprocess
+          root=pathlib.Path.cwd()
+          payload=root/'.samurgo-v10-transfer.zip'
+          assert hashlib.sha256(payload.read_bytes()).hexdigest()=='d083e77b94559cf0e7cc4ac079745252a8eaf019fab959bec522714062511af8'
+          with zipfile.ZipFile(payload) as z:
+              assert z.testzip() is None
+              manifest=json.loads(z.read('manifest-v10.json'))
+              assert len(manifest)==166
+              for item in z.infolist():
+                  p=pathlib.PurePosixPath(item.filename)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  if item.filename=='manifest-v10.json': continue
+                  assert item.filename in manifest
+                  target=root/item.filename
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(z.read(item))
+          subprocess.run(['python3','tools/build.py'],check=True)
+          def sha(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          for name,expected in manifest.items():
+              p=root/name
+              assert p.is_file() and sha(p.read_bytes())==expected, 'Mismatch: '+name
+          print('VERIFIED: 166/166 files match the original V10 ZIP byte for byte')
+          tracked=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          for name in tracked:
+              if name and name not in manifest and name!='.gitignore':
+                  p=root/name
+                  if p.is_file(): p.unlink()
+          PY
+          node --test tests/*.test.cjs
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualizar SAMURGO a V10 exacta (166 archivos verificados)'
+          git push origin HEAD:main
