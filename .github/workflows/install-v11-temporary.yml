@@ -1,0 +1,56 @@
+name: Instalar SAMURGO V11 verificada
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/install-v11-temporary.yml']
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Aplicar archivos exactos y validar integridad V11
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, zipfile, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          payload=root/'.samurgo-v11-transfer.zip'
+          assert hashlib.sha256(payload.read_bytes()).hexdigest()=='0446a9bb6c9b61cde784998b4e0848ca185722ac213913e3d95662fb174c1748'
+          with zipfile.ZipFile(payload) as z:
+              assert z.testzip() is None
+              manifest=json.loads(z.read('manifest-v11.json'))
+              assert len(manifest)==168
+              for item in z.infolist():
+                  p=pathlib.PurePosixPath(item.filename)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  if item.filename=='manifest-v11.json': continue
+                  assert item.filename in manifest
+                  target=root/item.filename
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(z.read(item))
+          subprocess.run(['python3','tools/build.py'],check=True)
+          def sha(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          for name,expected in manifest.items():
+              p=root/name
+              assert p.is_file() and sha(p.read_bytes())==expected, 'Mismatch: '+name
+          print('VERIFIED: 168/168 files match the original V11 ZIP byte for byte')
+          tracked=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          for name in tracked:
+              if name and name not in manifest and name!='.gitignore':
+                  p=root/name
+                  if p.is_file(): p.unlink()
+          subprocess.run(['git','add','-A'],check=True)
+          entries=subprocess.check_output(['git','ls-files','--stage','-z']).decode().split('\0')
+          staged={e.split('\t',1)[1]:e.split('\t',1)[0].split()[1] for e in entries if e}
+          assert set(staged)==set(manifest)|{'.gitignore'}
+          assert all(staged[name]==expected for name,expected in manifest.items())
+          print('VERIFIED: 168/168 staged Git blobs match the ZIP')
+          PY
+          node --test tests/*.test.cjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualizar SAMURGO a V11 exacta (168 archivos verificados)'
+          git push origin HEAD:main
