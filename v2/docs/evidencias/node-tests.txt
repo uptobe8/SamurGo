@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: Favoritos: coordenadas reales válidas y nombres no vacíos; persistencia y borrado
+ok 1 - Favoritos: coordenadas reales válidas y nombres no vacíos; persistencia y borrado
+  ---
+  duration_ms: 3.984086
+  type: 'test'
+  ...
+# Subtest: Preferencias: tema válido, recuperación desactivada por defecto
+ok 2 - Preferencias: tema válido, recuperación desactivada por defecto
+  ---
+  duration_ms: 0.889879
+  type: 'test'
+  ...
+# Subtest: Recuperación solo con coordenadas válidas, modo conocido y menos de 24h
+ok 3 - Recuperación solo con coordenadas válidas, modo conocido y menos de 24h
+  ---
+  duration_ms: 1.013309
+  type: 'test'
+  ...
+# Subtest: Estadísticas excluyen recorridos incompletos y datos inválidos
+ok 4 - Estadísticas excluyen recorridos incompletos y datos inválidos
+  ---
+  duration_ms: 2.59723
+  type: 'test'
+  ...
+# Subtest: Carriles: se muestran solo los datos publicados próximos a la maniobra
+ok 5 - Carriles: se muestran solo los datos publicados próximos a la maniobra
+  ---
+  duration_ms: 1.809007
+  type: 'test'
+  ...
+# Subtest: Cartografía: solo se aceptan teselas IGN/PNOA exactas; no orígenes arbitrarios
+ok 6 - Cartografía: solo se aceptan teselas IGN/PNOA exactas; no orígenes arbitrarios
+  ---
+  duration_ms: 1.302103
+  type: 'test'
+  ...
+# Subtest: Arranque íntegro de Home, selección de coordenadas, favorito, ajustes y recuperación del destino (DOM emulado)
+ok 7 - Arranque íntegro de Home, selección de coordenadas, favorito, ajustes y recuperación del destino (DOM emulado)
+  ---
+  duration_ms: 17.906835
+  type: 'test'
+  ...
+# Subtest: la posición reciente precisa es aceptada, la antigua, futura o inválida no
+ok 8 - la posición reciente precisa es aceptada, la antigua, futura o inválida no
+  ---
+  duration_ms: 3.348401
+  type: 'test'
+  ...
+# Subtest: la fuente nativa tiene prioridad sobre el navegador y recibe datos válidos
+ok 9 - la fuente nativa tiene prioridad sobre el navegador y recibe datos válidos
+  ---
+  duration_ms: 2.453012
+  type: 'test'
+  ...
+# Subtest: permiso denegado no genera una ubicación ni coordenadas inventadas
+ok 10 - permiso denegado no genera una ubicación ni coordenadas inventadas
+  ---
+  duration_ms: 1.915792
+  type: 'test'
+  ...
+# Subtest: Próxima maniobra y progreso se calculan sobre geometría de ruta
+ok 11 - Próxima maniobra y progreso se calculan sobre geometría de ruta
+  ---
+  duration_ms: 2.13835
+  type: 'test'
+  ...
+# Subtest: Tres posiciones precisas distintas fuera de ruta activan recálculo; posición imprecisa o antigua no
+ok 12 - Tres posiciones precisas distintas fuera de ruta activan recálculo; posición imprecisa o antigua no
+  ---
+  duration_ms: 0.57177
+  type: 'test'
+  ...
+# Subtest: Llegada solo con posición próxima y progreso final; sin instrucciones no se inicia
+ok 13 - Llegada solo con posición próxima y progreso final; sin instrucciones no se inicia
+  ---
+  duration_ms: 0.450909
+  type: 'test'
+  ...
+# Subtest: Traducción de rotonda, salida, incorporación y cambio de sentido
+ok 14 - Traducción de rotonda, salida, incorporación y cambio de sentido
+  ---
+  duration_ms: 0.308783
+  type: 'test'
+  ...
+# Subtest: Los cuatro modos respetan dimensiones y nunca ignoran restricciones
+ok 15 - Los cuatro modos respetan dimensiones y nunca ignoran restricciones
+  ---
+  duration_ms: 1.505529
+  type: 'test'
+  ...
+# Subtest: Las métricas desconocidas no son cero y no ganan comparaciones
+ok 16 - Las métricas desconocidas no son cero y no ganan comparaciones
+  ---
+  duration_ms: 0.365041
+  type: 'test'
+  ...
+# Subtest: Porcentaje por longitud, no por número de vías
+ok 17 - Porcentaje por longitud, no por número de vías
+  ---
+  duration_ms: 0.32271
+  type: 'test'
+  ...
+# Subtest: Calibración solo con cinco trayectos completos y comparables
+ok 18 - Calibración solo con cinco trayectos completos y comparables
+  ---
+  duration_ms: 1.403992
+  type: 'test'
+  ...
+# Subtest: Sin características se permiten los cuatro modos convencionales sin fingir dimensiones
+ok 19 - Sin características se permiten los cuatro modos convencionales sin fingir dimensiones
+  ---
+  duration_ms: 0.436607
+  type: 'test'
+  ...
+# Subtest: Una propuesta de evitación transmite exclusiones al motor, no inventa ETA
+ok 20 - Una propuesta de evitación transmite exclusiones al motor, no inventa ETA
+  ---
+  duration_ms: 0.770853
+  type: 'test'
+  ...
+# Subtest: El clip local original existe y la versión conserva la locución de la ruta
+ok 21 - El clip local original existe y la versión conserva la locución de la ruta
+  ---
+  duration_ms: 1.114184
+  type: 'test'
+  ...
+# Subtest: Reproduce la bienvenida una sola vez cuando se abre y el sonido está habilitado
+ok 22 - Reproduce la bienvenida una sola vez cuando se abre y el sonido está habilitado
+  ---
+  duration_ms: 8.792694
+  type: 'test'
+  ...
+# Subtest: Si se bloquea el autoplay, espera a una interacción y reproduce una sola vez
+ok 23 - Si se bloquea el autoplay, espera a una interacción y reproduce una sola vez
+  ---
+  duration_ms: 2.419716
+  type: 'test'
+  ...
+# Subtest: Primer toque en Calcular ruta: conserva la bienvenida de ruta sin duplicarla
+ok 24 - Primer toque en Calcular ruta: conserva la bienvenida de ruta sin duplicarla
+  ---
+  duration_ms: 1.611749
+  type: 'test'
+  ...
+# Subtest: El silencio persistido impide reproducir tanto la bienvenida como la frase de ruta
+ok 25 - El silencio persistido impide reproducir tanto la bienvenida como la frase de ruta
+  ---
+  duration_ms: 2.720751
+  type: 'test'
+  ...
+# Subtest: La navegación interrumpe la bienvenida sin solapar locuciones
+ok 26 - La navegación interrumpe la bienvenida sin solapar locuciones
+  ---
+  duration_ms: 1.738409
+  type: 'test'
+  ...
+# Subtest: No reproduce al cargar en segundo plano; puede empezar al volver visible
+ok 27 - No reproduce al cargar en segundo plano; puede empezar al volver visible
+  ---
+  duration_ms: 1.490219
+  type: 'test'
+  ...
+# Subtest: Home inicial y acceso al navegador sin características de vehículo
+ok 28 - Home inicial y acceso al navegador sin características de vehículo
+  ---
+  duration_ms: 1.436629
+  type: 'test'
+  ...
+# Subtest: Voz de grabación: giros, rotondas, salida desconocida y alertas no inferidas
+ok 29 - Voz de grabación: giros, rotondas, salida desconocida y alertas no inferidas
+  ---
+  duration_ms: 1.340491
+  type: 'test'
+  ...
+# Subtest: Home exposes independent route, map, GPS, traffic, vehicle, settings and history actions
+ok 30 - Home exposes independent route, map, GPS, traffic, vehicle, settings and history actions
+  ---
+  duration_ms: 2.181825
+  type: 'test'
+  ...
+# Subtest: Vehicle profile is outside the route flow and has a reset action
+ok 31 - Vehicle profile is outside the route flow and has a reset action
+  ---
+  duration_ms: 0.688225
+  type: 'test'
+  ...
+# Subtest: interpreta órdenes sin confundir dictado ni acciones ambiguas
+ok 32 - interpreta órdenes sin confundir dictado ni acciones ambiguas
+  ---
+  duration_ms: 2.525168
+  type: 'test'
+  ...
+# Subtest: no convierte la dirección general en un acceso de ambulancias
+ok 33 - no convierte la dirección general en un acceso de ambulancias
+  ---
+  duration_ms: 0.424815
+  type: 'test'
+  ...
+# Subtest: el motor local exige origen local y no cae al motor público
+ok 34 - el motor local exige origen local y no cae al motor público
+  ---
+  duration_ms: 0.338152
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1607.092925

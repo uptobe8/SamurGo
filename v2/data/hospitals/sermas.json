@@ -1,0 +1,250 @@
+{
+  "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+  "checked": "2026-12-18",
+  "centers": [
+    {
+      "id": 1,
+      "name": "Hospital Asociado Universitario Guadarrama",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 2,
+      "name": "Hospital Central de la Cruz Roja San José y Santa Adela",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 3,
+      "name": "Hospital Central de la Defensa Gómez Ulla",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 4,
+      "name": "Hospital Clínico San Carlos",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 5,
+      "name": "Hospital El Escorial",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 6,
+      "name": "Hospital Universitario Fundación Jiménez Díaz",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 7,
+      "name": "Hospital General Universitario Gregorio Marañón",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 8,
+      "name": "Hospital Universitario General de Villalba",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 9,
+      "name": "Hospital Infantil Universitario Niño Jesús",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 10,
+      "name": "Hospital Universitario La Fuenfría",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 11,
+      "name": "Hospital Universitario 12 de Octubre",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 12,
+      "name": "Hospital Universitario de Fuenlabrada",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 13,
+      "name": "Hospital Universitario de Getafe",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 14,
+      "name": "Hospital Universitario de La Princesa",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 15,
+      "name": "Hospital Universitario de Móstoles",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 16,
+      "name": "Hospital Universitario de Torrejón",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 17,
+      "name": "Hospital Universitario del Henares",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 18,
+      "name": "Hospital Universitario del Sureste",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 19,
+      "name": "Hospital Universitario del Tajo",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 20,
+      "name": "Hospital Universitario Dr. Rodríguez Lafora",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 21,
+      "name": "Hospital Universitario Fundación Alcorcón",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 22,
+      "name": "Hospital Universitario Infanta Cristina",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": {
+        "description": "Urgencias en la planta baja, ala sur.",
+        "source": "https://www.comunidad.madrid/hospital/infantacristina/profesionales/urgencias",
+        "coordinates": null,
+        "ambulanceVerified": false
+      }
+    },
+    {
+      "id": 23,
+      "name": "Hospital Universitario Infanta Elena",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 24,
+      "name": "Hospital Universitario Infanta Leonor",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 25,
+      "name": "Hospital Virgen de la Torre",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 26,
+      "name": "Hospital Universitario Infanta Sofía",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 27,
+      "name": "Hospital Universitario José Germain",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 28,
+      "name": "Hospital Universitario La Paz",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": {
+        "description": "Urgencias del Hospital General y Traumatología: semisótano del edificio general, por el lado opuesto al acceso principal.",
+        "source": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia/urgencias",
+        "coordinates": null,
+        "ambulanceVerified": false
+      }
+    },
+    {
+      "id": 29,
+      "name": "Hospital Carlos III",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 30,
+      "name": "Hospital Cantoblanco",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 31,
+      "name": "Hospital Enfermera Isabel Zendal",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 32,
+      "name": "Hospital Universitario Príncipe de Asturias",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 33,
+      "name": "Hospital Universitario Puerta de Hierro Majadahonda",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 34,
+      "name": "Hospital Universitario Ramón y Cajal",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": {
+        "address": "Calle San Modesto 42, Madrid",
+        "description": "Acceso exterior al servicio de urgencias, planta -3 centro.",
+        "source": "https://www.comunidad.madrid/hospital/ramonycajal/ciudadanos/urgencias",
+        "coordinates": null,
+        "ambulanceVerified": false
+      }
+    },
+    {
+      "id": 35,
+      "name": "Hospital Universitario Rey Juan Carlos",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 36,
+      "name": "Hospital Universitario Santa Cristina",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 37,
+      "name": "Hospital Universitario Severo Ochoa",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    },
+    {
+      "id": 38,
+      "name": "Hospital Asociado Universitario Virgen de la Poveda",
+      "source": "https://www.comunidad.madrid/salud/hospitales-red-servicio-madrileno-salud",
+      "access": null
+    }
+  ]
+}

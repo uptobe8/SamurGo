@@ -1,0 +1,11 @@
+# Local-only Valhalla. Initial image and OSM download require Internet.
+services:
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:latest
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - ./valhalla-data:/custom_files
+    environment:
+      tile_urls: https://download.geofabrik.de/europe/spain/madrid-latest.osm.pbf
+      use_tiles_ignore_pbf: "True"

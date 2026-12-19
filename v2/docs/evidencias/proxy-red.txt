@@ -1,0 +1,7 @@
+127.0.0.1 - - [18/Dec/2026 09:52:24] code 403, message Forbidden
+127.0.0.1 - - [18/Dec/2026 09:52:24] "GET /api/v13/valhalla/route?json=%7B%7D HTTP/1.1" 403 -
+Traceback (most recent call last):
+  File "/tmp/sam13/SAMUR-V13/tests/v13_server_test.py", line 17, in <module>
+    status,result=get('/api/v13/valhalla/route?json=%7B%7D');assert status==200 and result['path']=='/route?json=%7B%7D',status
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403

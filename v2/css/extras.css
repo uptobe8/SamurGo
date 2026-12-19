@@ -1,0 +1,14 @@
+/* V10: preserve original Home; additions use the existing visual system. */
+.extra-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.extra-actions .secondary{font-size:13px;padding:12px 6px;min-height:44px}
+#favorite-list{margin-top:12px}.extra-favorite{display:flex;align-items:center;gap:7px}.extra-favorite .result-item{min-width:0;flex:1;overflow-wrap:anywhere}.extra-favorite .remove-fav{border:1px solid #526c7c;background:#182f3e;border-radius:10px;width:44px;height:44px;flex-shrink:0}
+.extra-preview{position:relative;overflow:hidden;height:210px;border:1px solid #526c7c;border-radius:12px;margin:12px 0 5px;background:#152733;touch-action:none}.extra-preview .tile{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.extra-preview .tile.error{visibility:hidden}.extra-preview .map-overlay{pointer-events:none}
+#resume-route{margin-top:12px}.cache-notice{position:absolute;z-index:5;left:8px;right:55px;top:8px;background:#102330f2;border:1px solid #4e8298;border-radius:9px;padding:10px;font-size:12px;white-space:normal}
+#gps-share-text{width:100%;margin-top:10px;background:#07141e;color:#fff;border:1px solid #557080;border-radius:9px;padding:12px}
+.nav-lanes{display:flex;justify-content:center;gap:6px;margin:7px 0}.nav-lanes span{min-width:25px;border:1px solid #4c6575;border-radius:6px;padding:6px;text-align:center;color:#8ba0ac;font-size:21px}.nav-lanes span[data-valid=true]{color:#fff;border-color:#50dfff;background:#16627a}
+#nav-perspective{font-size:12px;margin-top:8px}
+.map-preview.expanded.perspective .map-canvas{transform:perspective(700px) rotateX(27deg) scale(1.24);transform-origin:center 67%;pointer-events:none}.map-preview.expanded.perspective{background:#20323f}
+body.drive-active .expanded #nav-instruction{font-size:clamp(23px,6.3vw,34px);line-height:1.15}body.drive-active .expanded #nav-next{font-size:17px}body.drive-active .expanded #nav-compare,body.drive-active .expanded #cache-map,body.drive-active .expanded #alternative-panel{display:none!important}
+body.nav-day #inicio{background:#ecf2f5;color:#142738}body.nav-day #inicio .actions button{background:#e2ebef;color:#162d3e;border-color:#b4c6ce}body.nav-day #inicio .notice{color:#394e5c}body.nav-day #inicio .tabbar{background:#e0eaef;color:#142738;border-color:#b4c6ce}body.nav-day #inicio .map-canvas .tile{filter:brightness(.98) saturate(.95)}body.nav-day #inicio .route-info,body.nav-day #inicio #navigation-panel{color:#fff}
+@media(max-width:350px){.extra-actions{grid-template-columns:1fr}}
+#cache-map{font-size:22px;font-weight:800}#favorite-list .result-item{min-height:44px}#gps-share-text{font-size:16px}#nav-perspective{min-height:44px}#resume-route{overflow-wrap:anywhere;white-space:normal}
+#wake-status{display:block;color:#a6d9e8;font-size:11px;margin:6px 0 2px}
